@@ -28,6 +28,17 @@
 
 ---
 
+<a name="projects"></a>
+
+### 🚀 Projects
+> *Click any row to open the repository. Dates and status refresh daily.*
+
+<!-- PROJECTS:START -->
+<a href="https://github.com/Rajan3103?tab=repositories"><img src="./assets/projects/bar-3be662.svg" width="100%" alt="All repositories" /></a><br/><a href="https://github.com/Rajan3103?tab=repositories"><img src="./assets/projects/cols-8d5aff.svg" width="100%" alt="Columns" /></a><br/><a href="https://github.com/Rajan3103/ShadowBase"><img src="./assets/projects/shdb-de36b9.svg" width="100%" alt="ShadowBase: Zero-downtime schema migrations tested on live traffic" /></a><br/><a href="https://github.com/Rajan3103/MarketLens"><img src="./assets/projects/mktl-a7040d.svg" width="100%" alt="MarketLens: NSE algo-trading desk · 12 modules · Dhan paper trading" /></a><br/><a href="https://github.com/Rajan3103/NeuroMIMO"><img src="./assets/projects/nmim-cdaf34.svg" width="100%" alt="NeuroMIMO: Residual DNN channel estimation for 2×2 MIMO-OFDM" /></a><br/><a href="https://github.com/Rajan3103/asr-studio"><img src="./assets/projects/asrs-89ea26.svg" width="100%" alt="asr-studio: Speech-to-text studio powered by faster-whisper" /></a><br/><a href="https://github.com/Rajan3103/NetraChat"><img src="./assets/projects/ntrc-a3f788.svg" width="100%" alt="NetraChat: Chat about any image you upload · BEL PS 1604" /></a><br/><a href="https://github.com/Rajan3103/Log_Sentinel"><img src="./assets/projects/lgsn-e163ff.svg" width="100%" alt="Log_Sentinel: Real-time log incident ops, triaged by Gemini 1.5" /></a><br/><a href="https://github.com/Rajan3103/Doc_Drift"><img src="./assets/projects/ddrf-8ce88a.svg" width="100%" alt="DocDrift: Catches docs drifting from code and drafts the fix" /></a><br/><a href="https://github.com/Rajan3103/Echo"><img src="./assets/projects/echo-13b4b5.svg" width="100%" alt="Echo AI: Personal AI operating system with memory and tools" /></a>
+<!-- PROJECTS:END -->
+
+---
+
 ### 📂 Project Explorer & Code Tabs
 > *Click on any tab below to switch files and inspect implementation details.*
 
@@ -93,7 +104,7 @@ public class KarthigProfile implements HighPerformanceEngineer {
 
 ---
 
-<a name="projects"></a>
+<a name="docdrift"></a>
 
 <details>
 <summary><b>⚡ 2. DocDriftService.java</b> &nbsp;<code>[Project: AI Documentation Drift Detector]</code></summary>
