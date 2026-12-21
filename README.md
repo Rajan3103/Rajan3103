@@ -42,27 +42,11 @@
 <a href="https://github.com/Rajan3103/MarketLens"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="MarketLens repository"/></a>
 <a href="https://github.com/Rajan3103/ShadowBase"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="ShadowBase repository"/></a>
 <br/><br/>
-<a href="https://github.com/Rajan3103/Echo"><img width="49%" src="./assets/projects/card-echo-55485f.svg" alt="Echo AI: A personal AI operating system with long-term memory and tools."/></a>
-<a href="https://github.com/Rajan3103/NeuroMIMO"><img width="49%" src="./assets/projects/card-neuromimo-803b85.svg" alt="NeuroMIMO: Residual DNN channel estimation for 2×2 MIMO-OFDM links."/></a>
-<br/>
-<a href="https://github.com/Rajan3103/Echo"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="Echo AI repository"/></a>
-<a href="https://github.com/Rajan3103/NeuroMIMO"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="NeuroMIMO repository"/></a>
-<br/><br/>
-<a href="https://github.com/Rajan3103/asr-studio"><img width="49%" src="./assets/projects/card-asr-studio-384dea.svg" alt="asr-studio: Speech-to-text studio powered by faster-whisper."/></a>
-<a href="https://github.com/Rajan3103/NetraChat"><img width="49%" src="./assets/projects/card-netrachat-f3f908.svg" alt="NetraChat: Chat about any image you upload. Built for BEL problem statement 1604."/></a>
-<br/>
-<a href="https://github.com/Rajan3103/asr-studio"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="asr-studio repository"/></a>
-<a href="https://github.com/Rajan3103/NetraChat"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="NetraChat repository"/></a>
-<br/><br/>
-<a href="https://github.com/Rajan3103/Log_Sentinel"><img width="49%" src="./assets/projects/card-log_sentinel-91a2a0.svg" alt="Log_Sentinel: Real-time log incident ops, triaged by Gemini 1.5."/></a>
-<a href="https://github.com/Rajan3103/Doc_Drift"><img width="49%" src="./assets/projects/card-doc_drift-61dc74.svg" alt="DocDrift: Catches docs drifting away from the code and drafts the fix."/></a>
+<a href="https://github.com/Rajan3103/Log_Sentinel"><img width="49%" src="./assets/projects/card-log_sentinel-a1bdf6.svg" alt="Log_Sentinel: Real-time log incident ops, triaged by Gemini 1.5."/></a>
+<a href="https://github.com/Rajan3103/Doc_Drift"><img width="49%" src="./assets/projects/card-doc_drift-efed82.svg" alt="DocDrift: Catches docs drifting away from the code and drafts the fix."/></a>
 <br/>
 <a href="https://github.com/Rajan3103/Log_Sentinel"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="Log_Sentinel repository"/></a>
 <a href="https://github.com/Rajan3103/Doc_Drift"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="DocDrift repository"/></a>
-<br/><br/>
-<a href="https://github.com/Rajan3103/nlp-log-processor-and-bug-reporter"><img width="49%" src="./assets/projects/card-nlp-log-processor-and-bug-reporter-c6372f.svg" alt="NLP Bug Triage: Parses .log, .csv and .pcap streams and ranks every bug from Low to Critical."/></a>
-<br/>
-<a href="https://github.com/Rajan3103/nlp-log-processor-and-bug-reporter"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="NLP Bug Triage repository"/></a>
 <!-- PROJECTS:END -->
 
 </div>
