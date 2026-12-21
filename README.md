@@ -40,23 +40,18 @@
 ---
 
 ### 📂 Project Explorer & Code Tabs
-> *Click on any tab below to switch files and inspect implementation details.*
+> *Click a file to jump to its tab, then click the tab bar to open or close it.*
 
-```
-📂 src/main/java/com/rajan/
-├── ☕ KarthigProfile.java      [Active: Personal Bio & Core Specs]
-├── 🐍 nlp_bug_triage.py        [NLP Machine Learning Pipeline]
-├── 💼 WorkExperience.java      [3rd Ain Smart & Zilogic Internships]
-├── 📦 pom.xml                  [Tech Stack & Production Dependencies]
-└── 💻 terminal.sh              [Build Output & Test Benchmarks]
-```
+<!-- EXPLORER:START -->
+<a href="#profile"><img src="./assets/explorer/bar-d18d36.svg" width="100%" alt="Project explorer" /></a><br/><a href="#profile"><img src="./assets/explorer/cols-135985.svg" width="100%" alt="Columns" /></a><br/><a href="#profile"><img src="./assets/explorer/row-profile-647b5d.svg" width="100%" alt="KarthigProfile.java: Personal bio, academics &amp; leadership" /></a><br/><a href="#triage"><img src="./assets/explorer/row-triage-a93f1a.svg" width="100%" alt="nlp_bug_triage.py: NLP log processor &amp; bug prioritiser" /></a><br/><a href="#experience"><img src="./assets/explorer/row-experience-0bd83d.svg" width="100%" alt="WorkExperience.java: 3rd Ain Smart &amp; Zilogic internships" /></a><br/><a href="#stack"><img src="./assets/explorer/row-stack-d9c511.svg" width="100%" alt="pom.xml: Tech stack &amp; production dependencies" /></a><br/><a href="#build"><img src="./assets/explorer/row-build-5e8ad4.svg" width="100%" alt="terminal.sh: Build output &amp; test benchmarks" /></a>
+<!-- EXPLORER:END -->
 
 ---
 
 <a name="profile"></a>
 
 <details open>
-<summary><b>☕ 1. KarthigProfile.java</b> &nbsp;<code>[Personal Bio, Academics & Leadership]</code></summary>
+<summary><!-- TAB:profile:START --><img src="./assets/explorer/tab-profile-bc9594.svg" width="94%" alt="1. KarthigProfile.java" /><!-- TAB:profile:END --></summary>
 <br/>
 
 ```java
@@ -115,8 +110,10 @@ public class KarthigProfile implements HighPerformanceEngineer {
 
 ---
 
+<a name="triage"></a>
+
 <details>
-<summary><b>🐍 2. nlp_bug_triage.py</b> &nbsp;<code>[Project: NLP Log Processor & Bug Prioritiser]</code></summary>
+<summary><!-- TAB:triage:START --><img src="./assets/explorer/tab-triage-d6926b.svg" width="94%" alt="2. nlp_bug_triage.py" /><!-- TAB:triage:END --></summary>
 <br/>
 
 ```python
@@ -159,7 +156,7 @@ class BugTriageEngine:
 <a name="experience"></a>
 
 <details>
-<summary><b>💼 3. WorkExperience.java</b> &nbsp;<code>[Production Internship History]</code></summary>
+<summary><!-- TAB:experience:START --><img src="./assets/explorer/tab-experience-7daf38.svg" width="94%" alt="3. WorkExperience.java" /><!-- TAB:experience:END --></summary>
 <br/>
 
 ```java
@@ -202,7 +199,7 @@ public enum WorkExperience {
 <a name="data"></a>
 
 <details>
-<summary><b>📦 4. pom.xml</b> &nbsp;<code>[Tech Stack Dependencies & Libraries]</code></summary>
+<summary><!-- TAB:stack:START --><img src="./assets/explorer/tab-stack-7d67f9.svg" width="94%" alt="4. pom.xml" /><!-- TAB:stack:END --></summary>
 <br/>
 
 ```xml
@@ -238,8 +235,10 @@ public enum WorkExperience {
 
 ---
 
+<a name="build"></a>
+
 <details>
-<summary><b>💻 5. terminal.sh</b> &nbsp;<code>[Build Output & Benchmarks]</code></summary>
+<summary><!-- TAB:build:START --><img src="./assets/explorer/tab-build-48a8f7.svg" width="94%" alt="5. terminal.sh" /><!-- TAB:build:END --></summary>
 <br/>
 
 ```bash
