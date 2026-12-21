@@ -45,9 +45,7 @@
 ```
 📂 src/main/java/com/rajan/
 ├── ☕ KarthigProfile.java      [Active: Personal Bio & Core Specs]
-├── ⚡ DocDriftService.java      [Flagship: Spring Boot + Gemini 1.5]
 ├── 🐍 nlp_bug_triage.py        [NLP Machine Learning Pipeline]
-├── 🐘 ai_bi_schema.sql         [PostgreSQL DBMS Architecture]
 ├── 💼 WorkExperience.java      [3rd Ain Smart & Zilogic Internships]
 ├── 📦 pom.xml                  [Tech Stack & Production Dependencies]
 └── 💻 terminal.sh              [Build Output & Test Benchmarks]
@@ -104,58 +102,8 @@ public class KarthigProfile implements HighPerformanceEngineer {
 
 ---
 
-<a name="docdrift"></a>
-
 <details>
-<summary><b>⚡ 2. DocDriftService.java</b> &nbsp;<code>[Project: AI Documentation Drift Detector]</code></summary>
-<br/>
-
-```java
-package com.rajan.docdrift.service;
-
-import org.springframework.stereotype.Service;
-import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Mono;
-
-/**
- * DocDrift: Automated documentation drift detection evaluating git diffs
- * semantically against codebase documentation using Spring Boot 3 & Google Gemini 1.5.
- * 
- * GitHub: https://github.com/Rajan3103/Doc_Drift
- */
-@Service
-public class DocDriftService {
-
-    private final WebClient geminiWebClient;
-    private final PostgresReportRepository reportRepo;
-
-    public Mono<AuditPatch> detectAndPatchDrift(String gitDiff, String docMarkdown) {
-        return geminiWebClient.post()
-            .uri("/v1beta/models/gemini-1.5-flash:generateContent")
-            .bodyValue(new DriftPrompt(gitDiff, docMarkdown))
-            .retrieve()
-            .bodyToMono(GeminiSemanticDiffResponse.class)
-            .map(this::generateStructuredReplacementPatch)
-            .flatMap(reportRepo::persistAuditableReport);
-    }
-    
-    // UI: React + Vite dashboard with dark-mode Glassmorphism system
-    // Architecture: Asynchronous reactive pipeline eliminating blocking I/O
-}
-```
-
-<p align="center">
-  <a href="https://github.com/Rajan3103/Doc_Drift">
-    <img src="https://img.shields.io/badge/GitHub-DocDrift_Repository-FFB000?style=for-the-badge&logo=github&logoColor=black" />
-  </a>
-</p>
-
-</details>
-
----
-
-<details>
-<summary><b>🐍 3. nlp_bug_triage.py</b> &nbsp;<code>[Project: NLP Log Processor & Bug Prioritiser]</code></summary>
+<summary><b>🐍 2. nlp_bug_triage.py</b> &nbsp;<code>[Project: NLP Log Processor & Bug Prioritiser]</code></summary>
 <br/>
 
 ```python
@@ -195,44 +143,10 @@ class BugTriageEngine:
 
 ---
 
-<a name="data"></a>
-
-<details>
-<summary><b>🐘 4. ai_bi_schema.sql</b> &nbsp;<code>[Project: AI-Powered Business Intelligence Platform]</code></summary>
-<br/>
-
-```sql
--- AI-BI-Bkups: Database and DBMS layer architecture
--- Engineered high-reliability structured data persistence for AI analytics workflows
-
-CREATE TABLE bi_telemetry_nodes (
-    node_id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    model_name      VARCHAR(64) NOT NULL,
-    dataset_source  VARCHAR(256) NOT NULL,
-    qps_throughput  NUMERIC(10, 2) NOT NULL,
-    created_at      TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE bi_persistence_reports (
-    report_id       BIGSERIAL PRIMARY KEY,
-    node_id         UUID REFERENCES bi_telemetry_nodes(node_id) ON DELETE CASCADE,
-    structured_json JSONB NOT NULL,
-    indexed_hash    VARCHAR(128) NOT NULL,
-    status          VARCHAR(32) DEFAULT 'VERIFIED'
-);
-
-CREATE INDEX idx_bi_reports_jsonb ON bi_persistence_reports USING gin (structured_json);
-CREATE INDEX idx_bi_telemetry_time ON bi_telemetry_nodes (created_at DESC);
-```
-
-</details>
-
----
-
 <a name="experience"></a>
 
 <details>
-<summary><b>💼 5. WorkExperience.java</b> &nbsp;<code>[Production Internship History]</code></summary>
+<summary><b>💼 3. WorkExperience.java</b> &nbsp;<code>[Production Internship History]</code></summary>
 <br/>
 
 ```java
@@ -272,9 +186,10 @@ public enum WorkExperience {
 ---
 
 <a name="stack"></a>
+<a name="data"></a>
 
 <details>
-<summary><b>📦 6. pom.xml</b> &nbsp;<code>[Tech Stack Dependencies & Libraries]</code></summary>
+<summary><b>📦 4. pom.xml</b> &nbsp;<code>[Tech Stack Dependencies & Libraries]</code></summary>
 <br/>
 
 ```xml
@@ -311,7 +226,7 @@ public enum WorkExperience {
 ---
 
 <details>
-<summary><b>💻 7. terminal.sh</b> &nbsp;<code>[Build Output & Benchmarks]</code></summary>
+<summary><b>💻 5. terminal.sh</b> &nbsp;<code>[Build Output & Benchmarks]</code></summary>
 <br/>
 
 ```bash
