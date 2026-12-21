@@ -1,0 +1,38 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.rajan</groupId>
+    <artifactId>developer-profile</artifactId>
+    <version>2026.1</version>
+
+    <dependencies>
+        <!-- Backend & Frameworks -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+        </dependency>
+
+        <!-- AI & LLM Integrations -->
+        <dependency>
+            <groupId>com.google.cloud</groupId>
+            <artifactId>google-cloud-vertexai-gemini</artifactId>
+        </dependency>
+
+        <!-- Frontend & Tooling -->
+        <dependency>
+            <groupId>org.react</groupId>
+            <artifactId>react-vite-glassmorphism</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.snowflake</groupId>
+            <artifactId>snowflake-jdbc</artifactId>
+        </dependency>
+    </dependencies>
+</project>

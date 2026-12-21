@@ -43,7 +43,7 @@
 > *Click a file to jump to its tab, then click the tab bar to open or close it.*
 
 <!-- EXPLORER:START -->
-<a href="#profile"><img src="./assets/explorer/bar-d18d36.svg" width="100%" alt="Project explorer" /></a><br/><a href="#profile"><img src="./assets/explorer/cols-135985.svg" width="100%" alt="Columns" /></a><br/><a href="#profile"><img src="./assets/explorer/row-profile-647b5d.svg" width="100%" alt="KarthigProfile.java: Personal bio, academics &amp; leadership" /></a><br/><a href="#triage"><img src="./assets/explorer/row-triage-a93f1a.svg" width="100%" alt="nlp_bug_triage.py: NLP log processor &amp; bug prioritiser" /></a><br/><a href="#experience"><img src="./assets/explorer/row-experience-0bd83d.svg" width="100%" alt="WorkExperience.java: 3rd Ain Smart &amp; Zilogic internships" /></a><br/><a href="#stack"><img src="./assets/explorer/row-stack-d9c511.svg" width="100%" alt="pom.xml: Tech stack &amp; production dependencies" /></a><br/><a href="#build"><img src="./assets/explorer/row-build-5e8ad4.svg" width="100%" alt="terminal.sh: Build output &amp; test benchmarks" /></a>
+<a href="#profile"><img src="./assets/explorer/bar-66d429.svg" width="100%" alt="Project explorer" /></a><br/><a href="#profile"><img src="./assets/explorer/cols-135985.svg" width="100%" alt="Columns" /></a><br/><a href="#profile"><img src="./assets/explorer/row-profile-647b5d.svg" width="100%" alt="KarthigProfile.java: Personal bio, academics &amp; leadership" /></a><br/><a href="#triage"><img src="./assets/explorer/row-triage-a93f1a.svg" width="100%" alt="nlp_bug_triage.py: NLP log processor &amp; bug prioritiser" /></a><br/><a href="#experience"><img src="./assets/explorer/row-experience-0bd83d.svg" width="100%" alt="WorkExperience.java: 3rd Ain Smart &amp; Zilogic internships" /></a><br/><a href="#stack"><img src="./assets/explorer/row-stack-a27ec3.svg" width="100%" alt="pom.xml: Tech stack &amp; production dependencies" /></a><br/><a href="#build"><img src="./assets/explorer/row-build-5e8ad4.svg" width="100%" alt="terminal.sh: Build output &amp; test benchmarks" /></a>
 <!-- EXPLORER:END -->
 
 ---
@@ -54,57 +54,9 @@
 <summary><!-- TAB:profile:START --><img src="./assets/explorer/tab-profile-bc9594.svg" width="94%" alt="1. KarthigProfile.java" /><!-- TAB:profile:END --></summary>
 <br/>
 
-```java
-package com.rajan.developer;
-
-import java.util.List;
-
-/**
- * @author Karthig Rajan S
- * @role   Software Developer | AI Engineer | Data Analyst
- */
-public class KarthigProfile implements HighPerformanceEngineer {
-
-    public static final String EDUCATION = "SRM Institute of Science and Technology";
-    public static final String DEGREE    = "B.Tech in Computer Science & Engineering (2023 - Present)";
-    public static final double CGPA      = 9.09; // Out of 10.0
-
-    public List<String> getCertifications() {
-        return List.of(
-            "Oracle Cloud Infrastructure AI Foundations Associate (2025)",
-            "Lean Six Sigma Yellow Belt — ANEXAS (2025)",
-            "IBM Certified Data Analyst (2024)",
-            "Microsoft Power BI (2024)",
-            "Snowflake SnowPro Core (2024)",
-            "MongoDB Basics for Students — MongoDB, Credly badge (2025)",
-            "Artificial Intelligence Essentials V2 — Credly badge (2025)"
-        );
-    }
-
-    public List<String> getCourses() {   // Course-completion certificates
-        return List.of(
-            "AWS Certified Developer – Associate (prep course) — Infosys Springboard (2026)",
-            "Fundamentals of Responsible AI — Infosys Springboard (2025)",
-            "Introduction to Artificial Intelligence (AI) — Coursera (2025)",
-            "Database Structures and Management with MySQL — Coursera (2025)",
-            "Introduction to IoT and Embedded Systems — UC Irvine, Coursera (2025)",
-            "Intro to AR/VR/MR/XR: Technologies, Applications & Issues — Coursera (2026)"
-        );
-    }
-
-    public List<String> getLeadershipHonors() {
-        return List.of(
-            "President @ Theatrical Club — Orchestrated events for 100+ students",
-            "Peer Mentor — Guided junior engineers in AI systems & system design",
-            "Varsity Captain — Led college Kabaddi team in inter-college tournaments"
-        );
-    }
-
-    public String getCurrentStatus() {
-        return "Actively seeking Software Developer & AI Engineering Opportunities!";
-    }
-}
-```
+<!-- CODE:profile:START -->
+<a href="https://github.com/Rajan3103/Rajan3103/blob/main/src/main/java/com/rajan/KarthigProfile.java"><img src="./assets/explorer/code-profile-99becb.svg" width="100%" alt="KarthigProfile.java source" /></a>
+<!-- CODE:profile:END -->
 
 </details>
 
@@ -116,32 +68,9 @@ public class KarthigProfile implements HighPerformanceEngineer {
 <summary><!-- TAB:triage:START --><img src="./assets/explorer/tab-triage-d6926b.svg" width="94%" alt="2. nlp_bug_triage.py" /><!-- TAB:triage:END --></summary>
 <br/>
 
-```python
-"""
-NLP-Based Log Processor & Bug Prioritisation System
-Parses .log, .csv, and .pcap streams and auto-classifies bug priority (Low to Critical).
-
-GitHub: https://github.com/Rajan3103/nlp-log-processor-and-bug-reporter
-"""
-
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.naive_bayes import MultinomialNB
-from flask import Flask, request, jsonify
-import mysql.connector
-
-class BugTriageEngine:
-    def __init__(self):
-        self.vectorizer = TfidfVectorizer(token_pattern=r'(?u)\b\w+\b', max_features=5000)
-        self.classifier = MultinomialNB()
-        self.db = mysql.connector.connect(database="bug_intelligence")
-
-    def triage_log_event(self, raw_log_stream: str) -> dict:
-        features = self.vectorizer.transform([raw_log_stream])
-        priority = self.classifier.predict(features)[0]  # Low | Medium | High | Critical
-        
-        # High-concurrency Flask REST API + React interactive chart telemetry
-        return {"severity": priority, "action": "Automated Ticket Dispatched"}
-```
+<!-- CODE:triage:START -->
+<a href="https://github.com/Rajan3103/Rajan3103/blob/main/src/main/java/com/rajan/nlp_bug_triage.py"><img src="./assets/explorer/code-triage-cb40e2.svg" width="100%" alt="nlp_bug_triage.py source" /></a>
+<!-- CODE:triage:END -->
 
 <p align="center">
   <a href="https://github.com/Rajan3103/nlp-log-processor-and-bug-reporter">
@@ -159,37 +88,9 @@ class BugTriageEngine:
 <summary><!-- TAB:experience:START --><img src="./assets/explorer/tab-experience-7daf38.svg" width="94%" alt="3. WorkExperience.java" /><!-- TAB:experience:END --></summary>
 <br/>
 
-```java
-package com.rajan.career;
-
-public enum WorkExperience {
-
-    AIN_SMART_INFOTECH(
-        "3rd Ain Smart Infotech",
-        "Artificial Intelligence Product Development Intern",
-        "Mar 2026 – May 2026",
-        List.of(
-            "Contributed to full AI product lifecycle (design, dev, deploy) for client solutions.",
-            "Authored data preprocessing scripts with strict input validation to eliminate QA crashes.",
-            "Collaborated within cross-functional Agile team translating requirements to deliverables."
-        )
-    ),
-
-    ZILOGIC_SYSTEMS(
-        "Zilogic Systems",
-        "Machine Learning / Full-Stack Intern",
-        "Jun 2025 – Jul 2025",
-        List.of(
-            "Built and deployed full-stack web applications using React, Flask, and SQL.",
-            "Designed scalable REST APIs with MySQL/SQLite supporting high concurrency.",
-            "Optimised queries and caching, reducing backend API response times by ~30%.",
-            "Gained hands-on enterprise exposure with Java and Spring Boot."
-        )
-    );
-
-    // Getters and record definitions
-}
-```
+<!-- CODE:experience:START -->
+<a href="https://github.com/Rajan3103/Rajan3103/blob/main/src/main/java/com/rajan/WorkExperience.java"><img src="./assets/explorer/code-experience-aa6ff5.svg" width="100%" alt="WorkExperience.java source" /></a>
+<!-- CODE:experience:END -->
 
 </details>
 
@@ -199,31 +100,12 @@ public enum WorkExperience {
 <a name="data"></a>
 
 <details>
-<summary><!-- TAB:stack:START --><img src="./assets/explorer/tab-stack-7d67f9.svg" width="94%" alt="4. pom.xml" /><!-- TAB:stack:END --></summary>
+<summary><!-- TAB:stack:START --><img src="./assets/explorer/tab-stack-c9a184.svg" width="94%" alt="4. pom.xml" /><!-- TAB:stack:END --></summary>
 <br/>
 
-```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0">
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>com.rajan</groupId>
-    <artifactId>developer-profile</artifactId>
-    <version>2026.1</version>
-
-    <dependencies>
-        <!-- Backend & Frameworks -->
-        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webflux</artifactId></dependency>
-        <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId></dependency>
-        <dependency><groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId></dependency>
-        
-        <!-- AI & LLM Integrations -->
-        <dependency><groupId>com.google.cloud</groupId><artifactId>google-cloud-vertexai-gemini</artifactId></dependency>
-        
-        <!-- Frontend & Tooling -->
-        <dependency><groupId>org.react</groupId><artifactId>react-vite-glassmorphism</artifactId></dependency>
-        <dependency><groupId>io.snowflake</groupId><artifactId>snowflake-jdbc</artifactId></dependency>
-    </dependencies>
-</project>
-```
+<!-- CODE:stack:START -->
+<a href="https://github.com/Rajan3103/Rajan3103/blob/main/src/main/java/com/rajan/pom.xml"><img src="./assets/explorer/code-stack-41351b.svg" width="100%" alt="pom.xml source" /></a>
+<!-- CODE:stack:END -->
 
 <br/>
 
@@ -241,29 +123,9 @@ public enum WorkExperience {
 <summary><!-- TAB:build:START --><img src="./assets/explorer/tab-build-48a8f7.svg" width="94%" alt="5. terminal.sh" /><!-- TAB:build:END --></summary>
 <br/>
 
-```bash
-$ mvn clean compile test --batch-mode
-
-[INFO] Scanning for projects...
-[INFO] -------------------< com.rajan:developer-profile >--------------------
-[INFO] Building Karthig Rajan S Profile 2026.1.0
-[INFO] --------------------------------[ jar ]---------------------------------
-[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) ---
-[INFO] Compiling 7 source files with OpenJDK 21.0.4 to target/classes
-[INFO] 
-[INFO] --- maven-surefire-plugin:3.0.0:test (default-test) ---
-[INFO] Running com.rajan.tests.DocDriftBenchmarkTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.412 s
-[INFO] Running com.rajan.tests.ZilogicQueryOptimizationTest
-[INFO] [BENCHMARK] Query Latency Reduction: 30.2% verified
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.180 s
-[INFO] 
-[INFO] ------------------------------------------------------------------------
-[INFO] BUILD SUCCESS
-[INFO] Total time:  1.428 s
-[INFO] Finished at: 2026-10-13T18:50:00+05:30
-[INFO] ------------------------------------------------------------------------
-```
+<!-- CODE:build:START -->
+<a href="https://github.com/Rajan3103/Rajan3103/blob/main/src/main/java/com/rajan/terminal.sh"><img src="./assets/explorer/code-build-015c40.svg" width="100%" alt="terminal.sh source" /></a>
+<!-- CODE:build:END -->
 
 </details>
 
