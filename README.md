@@ -30,12 +30,42 @@
 
 <a name="projects"></a>
 
-### 🚀 Projects
-> *Click any row to open the repository. Dates and status refresh daily.*
+### 🚀 Featured Projects
+> *Click any card to open the repository. Status refreshes daily.*
+
+<div align="center">
 
 <!-- PROJECTS:START -->
-<a href="https://github.com/Rajan3103?tab=repositories"><img src="./assets/projects/bar-3be662.svg" width="100%" alt="All repositories" /></a><br/><a href="https://github.com/Rajan3103?tab=repositories"><img src="./assets/projects/cols-8d5aff.svg" width="100%" alt="Columns" /></a><br/><a href="https://github.com/Rajan3103/MarketLens"><img src="./assets/projects/mktl-33a1f5.svg" width="100%" alt="MarketLens: NSE algo-trading desk · 12 modules · Dhan paper trading" /></a><br/><a href="https://github.com/Rajan3103/ShadowBase"><img src="./assets/projects/shdb-37a385.svg" width="100%" alt="ShadowBase: Zero-downtime schema migrations tested on live traffic" /></a><br/><a href="https://github.com/Rajan3103/Echo"><img src="./assets/projects/echo-1a1212.svg" width="100%" alt="Echo AI: Personal AI operating system with memory and tools" /></a><br/><a href="https://github.com/Rajan3103/NeuroMIMO"><img src="./assets/projects/nmim-cdaf34.svg" width="100%" alt="NeuroMIMO: Residual DNN channel estimation for 2×2 MIMO-OFDM" /></a><br/><a href="https://github.com/Rajan3103/asr-studio"><img src="./assets/projects/asrs-89ea26.svg" width="100%" alt="asr-studio: Speech-to-text studio powered by faster-whisper" /></a><br/><a href="https://github.com/Rajan3103/NetraChat"><img src="./assets/projects/ntrc-a3f788.svg" width="100%" alt="NetraChat: Chat about any image you upload · BEL PS 1604" /></a><br/><a href="https://github.com/Rajan3103/Log_Sentinel"><img src="./assets/projects/lgsn-e163ff.svg" width="100%" alt="Log_Sentinel: Real-time log incident ops, triaged by Gemini 1.5" /></a><br/><a href="https://github.com/Rajan3103/Doc_Drift"><img src="./assets/projects/ddrf-8ce88a.svg" width="100%" alt="DocDrift: Catches docs drifting from code and drafts the fix" /></a>
+<a href="https://github.com/Rajan3103/MarketLens"><img width="49%" src="./assets/projects/card-marketlens-6826e2.svg" alt="MarketLens: NSE algo-trading desk with 12 modules, paper-trading live through Dhan."/></a>
+<a href="https://github.com/Rajan3103/ShadowBase"><img width="49%" src="./assets/projects/card-shadowbase-701126.svg" alt="ShadowBase: Zero-downtime schema migrations, tested on mirrored live traffic."/></a>
+<br/>
+<a href="https://github.com/Rajan3103/MarketLens"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="MarketLens repository"/></a>
+<a href="https://github.com/Rajan3103/ShadowBase"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="ShadowBase repository"/></a>
+<br/><br/>
+<a href="https://github.com/Rajan3103/Echo"><img width="49%" src="./assets/projects/card-echo-55485f.svg" alt="Echo AI: A personal AI operating system with long-term memory and tools."/></a>
+<a href="https://github.com/Rajan3103/NeuroMIMO"><img width="49%" src="./assets/projects/card-neuromimo-803b85.svg" alt="NeuroMIMO: Residual DNN channel estimation for 2×2 MIMO-OFDM links."/></a>
+<br/>
+<a href="https://github.com/Rajan3103/Echo"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="Echo AI repository"/></a>
+<a href="https://github.com/Rajan3103/NeuroMIMO"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="NeuroMIMO repository"/></a>
+<br/><br/>
+<a href="https://github.com/Rajan3103/asr-studio"><img width="49%" src="./assets/projects/card-asr-studio-384dea.svg" alt="asr-studio: Speech-to-text studio powered by faster-whisper."/></a>
+<a href="https://github.com/Rajan3103/NetraChat"><img width="49%" src="./assets/projects/card-netrachat-f3f908.svg" alt="NetraChat: Chat about any image you upload. Built for BEL problem statement 1604."/></a>
+<br/>
+<a href="https://github.com/Rajan3103/asr-studio"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="asr-studio repository"/></a>
+<a href="https://github.com/Rajan3103/NetraChat"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="NetraChat repository"/></a>
+<br/><br/>
+<a href="https://github.com/Rajan3103/Log_Sentinel"><img width="49%" src="./assets/projects/card-log_sentinel-91a2a0.svg" alt="Log_Sentinel: Real-time log incident ops, triaged by Gemini 1.5."/></a>
+<a href="https://github.com/Rajan3103/Doc_Drift"><img width="49%" src="./assets/projects/card-doc_drift-61dc74.svg" alt="DocDrift: Catches docs drifting away from the code and drafts the fix."/></a>
+<br/>
+<a href="https://github.com/Rajan3103/Log_Sentinel"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="Log_Sentinel repository"/></a>
+<a href="https://github.com/Rajan3103/Doc_Drift"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="DocDrift repository"/></a>
+<br/><br/>
+<a href="https://github.com/Rajan3103/nlp-log-processor-and-bug-reporter"><img width="49%" src="./assets/projects/card-nlp-log-processor-and-bug-reporter-c6372f.svg" alt="NLP Bug Triage: Parses .log, .csv and .pcap streams and ranks every bug from Low to Critical."/></a>
+<br/>
+<a href="https://github.com/Rajan3103/nlp-log-processor-and-bug-reporter"><img width="49%" src="./assets/projects/btn-repo-721665.svg" alt="NLP Bug Triage repository"/></a>
 <!-- PROJECTS:END -->
+
+</div>
 
 ---
 
@@ -43,7 +73,7 @@
 > *Click a file to jump to its tab, then click the tab bar to open or close it.*
 
 <!-- EXPLORER:START -->
-<a href="#profile"><img src="./assets/explorer/bar-66d429.svg" width="100%" alt="Project explorer" /></a><br/><a href="#profile"><img src="./assets/explorer/cols-135985.svg" width="100%" alt="Columns" /></a><br/><a href="#profile"><img src="./assets/explorer/row-profile-647b5d.svg" width="100%" alt="KarthigProfile.java: Personal bio, academics &amp; leadership" /></a><br/><a href="#triage"><img src="./assets/explorer/row-triage-a93f1a.svg" width="100%" alt="nlp_bug_triage.py: NLP log processor &amp; bug prioritiser" /></a><br/><a href="#experience"><img src="./assets/explorer/row-experience-0bd83d.svg" width="100%" alt="WorkExperience.java: 3rd Ain Smart &amp; Zilogic internships" /></a><br/><a href="#stack"><img src="./assets/explorer/row-stack-a27ec3.svg" width="100%" alt="pom.xml: Tech stack &amp; production dependencies" /></a><br/><a href="#build"><img src="./assets/explorer/row-build-5e8ad4.svg" width="100%" alt="terminal.sh: Build output &amp; test benchmarks" /></a>
+<a href="#profile"><img src="./assets/explorer/bar-11dc66.svg" width="100%" alt="Project explorer" /></a><br/><a href="#profile"><img src="./assets/explorer/cols-135985.svg" width="100%" alt="Columns" /></a><br/><a href="#profile"><img src="./assets/explorer/row-profile-647b5d.svg" width="100%" alt="KarthigProfile.java: Personal bio, academics &amp; leadership" /></a><br/><a href="#experience"><img src="./assets/explorer/row-experience-1de86f.svg" width="100%" alt="WorkExperience.java: 3rd Ain Smart &amp; Zilogic internships" /></a><br/><a href="#stack"><img src="./assets/explorer/row-stack-0fb63a.svg" width="100%" alt="pom.xml: Tech stack &amp; production dependencies" /></a><br/><a href="#build"><img src="./assets/explorer/row-build-71f925.svg" width="100%" alt="terminal.sh: Build output &amp; test benchmarks" /></a>
 <!-- EXPLORER:END -->
 
 ---
@@ -62,30 +92,10 @@
 
 ---
 
-<a name="triage"></a>
-
-<details>
-<summary><!-- TAB:triage:START --><img src="./assets/explorer/tab-triage-d6926b.svg" width="94%" alt="2. nlp_bug_triage.py" /><!-- TAB:triage:END --></summary>
-<br/>
-
-<!-- CODE:triage:START -->
-<a href="https://github.com/Rajan3103/Rajan3103/blob/main/src/main/java/com/rajan/nlp_bug_triage.py"><img src="./assets/explorer/code-triage-cb40e2.svg" width="100%" alt="nlp_bug_triage.py source" /></a>
-<!-- CODE:triage:END -->
-
-<p align="center">
-  <a href="https://github.com/Rajan3103/nlp-log-processor-and-bug-reporter">
-    <img src="https://img.shields.io/badge/GitHub-NLP_Log_Processor-00FF9C?style=for-the-badge&logo=github&logoColor=black" />
-  </a>
-</p>
-
-</details>
-
----
-
 <a name="experience"></a>
 
 <details>
-<summary><!-- TAB:experience:START --><img src="./assets/explorer/tab-experience-7daf38.svg" width="94%" alt="3. WorkExperience.java" /><!-- TAB:experience:END --></summary>
+<summary><!-- TAB:experience:START --><img src="./assets/explorer/tab-experience-d542f5.svg" width="94%" alt="2. WorkExperience.java" /><!-- TAB:experience:END --></summary>
 <br/>
 
 <!-- CODE:experience:START -->
@@ -100,7 +110,7 @@
 <a name="data"></a>
 
 <details>
-<summary><!-- TAB:stack:START --><img src="./assets/explorer/tab-stack-c9a184.svg" width="94%" alt="4. pom.xml" /><!-- TAB:stack:END --></summary>
+<summary><!-- TAB:stack:START --><img src="./assets/explorer/tab-stack-adfd55.svg" width="94%" alt="3. pom.xml" /><!-- TAB:stack:END --></summary>
 <br/>
 
 <!-- CODE:stack:START -->
@@ -120,7 +130,7 @@
 <a name="build"></a>
 
 <details>
-<summary><!-- TAB:build:START --><img src="./assets/explorer/tab-build-48a8f7.svg" width="94%" alt="5. terminal.sh" /><!-- TAB:build:END --></summary>
+<summary><!-- TAB:build:START --><img src="./assets/explorer/tab-build-a7de99.svg" width="94%" alt="4. terminal.sh" /><!-- TAB:build:END --></summary>
 <br/>
 
 <!-- CODE:build:START -->
@@ -141,7 +151,7 @@
 
 <br/><br/>
 
-<img src="https://streak-stats.demolab.com?user=Rajan3103&hide_border=true&background=000000&stroke=3a2c00&ring=ffb000&fire=ff4d4d&currStreakNum=ffcc66&sideNums=ffcc66&currStreakLabel=00ff9c&sideLabels=ffb000&dates=7a6a3a&border_radius=8" />
+<img width="100%" alt="Contribution streak" src="./profile/streak.svg" />
 
 </div>
 

@@ -2,8 +2,8 @@ name: Generate Profile Cards
 
 # Builds every image the profile README shows from your own GitHub data and
 # saves them in this repo, so nothing depends on a shared public server.
-#   profile/terminal.svg                    -> terminal-style stats card
-#   assets/projects/*.svg + README block    -> projects watchlist
+#   profile/terminal.svg + streak.svg       -> terminal stats & streak cards
+#   assets/projects/*.svg + README block    -> featured project cards
 #   assets/explorer/*.svg + README blocks   -> project explorer & code tabs
 #   profile-3d-contrib/profile-amber-city.svg -> 3D contribution city
 
@@ -29,17 +29,17 @@ jobs:
 
       # Uses the STATS_TOKEN secret if you add one, otherwise the built-in
       # token. Only PUBLIC repositories are ever listed on the card.
-      - name: Generate terminal stats card
+      - name: Generate terminal stats & streak cards
         env:
           GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
         run: python3 .github/scripts/terminal_card.py profile/terminal.svg
 
-      # Projects watchlist: refreshes each repo's last-push date and status.
-      - name: Generate projects watchlist
+      # Featured project cards: refreshes each card's ACTIVE / STABLE status.
+      - name: Generate project cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 .github/scripts/projects_board.py
+        run: python3 .github/scripts/project_cards.py
 
       # Project explorer + code-tab bars: refreshes each tab's line count.
       - name: Generate project explorer

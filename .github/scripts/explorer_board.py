@@ -35,8 +35,6 @@ REPO = "https://github.com/Rajan3103/Rajan3103/blob/main/"
 TABS = [
     dict(key="profile", file="KarthigProfile.java", lang="JAVA", status="ACTIVE",
          desc="Personal bio, academics & leadership"),
-    dict(key="triage", file="nlp_bug_triage.py", lang="PYTHON",
-         desc="NLP log processor & bug prioritiser"),
     dict(key="experience", file="WorkExperience.java", lang="JAVA",
          desc="3rd Ain Smart & Zilogic internships"),
     dict(key="stack", file="pom.xml", lang="XML",

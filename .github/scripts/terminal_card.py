@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Draws the "Live Telemetry" terminal card for the profile README.
+Draws the "Live Telemetry" cards for the profile README.
 
 It asks the GitHub GraphQL API for your public profile data (stats,
-languages, latest commits) and writes it as an amber terminal-style SVG.
+languages, latest commits, contribution calendar) and writes two amber
+terminal-style SVGs: the terminal card, and a contribution-streak card
+(streak.svg, next to the terminal card).
 
 Run by .github/workflows/profile-cards.yml every day.
 
@@ -32,6 +34,8 @@ query($login: String!) {
     issues { totalCount }
     contributionsCollection {
       totalCommitContributions totalPullRequestReviewContributions
+      contributionCalendar { totalContributions
+        weeks { contributionDays { date contributionCount } } }
     }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false,
                  privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
@@ -94,7 +98,9 @@ def summarise(user):
     joined = dt.datetime.fromisoformat(user["createdAt"].replace("Z", "+00:00"))
     years = (dt.datetime.now(dt.timezone.utc) - joined).days // 365
     cc = user["contributionsCollection"]
-    return {
+    days = [(dt.date.fromisoformat(d["date"]), d["contributionCount"])
+            for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+    return {"days": days,
         "name": user["name"] or user["login"], "login": user["login"],
         "joined": f"{years} year{'s' if years != 1 else ''} ago" if years else "this year",
         "repos": user["repositories"]["totalCount"],
@@ -121,6 +127,121 @@ SAMPLE = {
 }
 
 
+def sample_days():
+    """A year of made-up contributions, for drawing without a token."""
+    end, state, days = dt.date(2026, 12, 21), 7, []
+    start = end - dt.timedelta(days=end.weekday() + 1 + 52 * 7)
+    d = start
+    while d <= end:
+        state = (state * 1103515245 + 12345) & 0x7fffffff
+        n = 0 if state % 10 < 4 else state % 9
+        if (end - d).days < 9:
+            n = 1 + state % 5
+        days.append((d, n))
+        d += dt.timedelta(days=1)
+    return days
+
+
+SAMPLE["days"] = sample_days()
+
+
+def streaks(days):
+    """Current streak (today may still be empty) and longest streak."""
+    longest = run = 0
+    best = cur = (None, None)
+    start = None
+    for d, n in days:
+        if n:
+            start = start or d
+            run += 1
+            if run > longest:
+                longest, best = run, (start, d)
+        else:
+            run, start = 0, None
+    current, i = 0, len(days) - 1
+    if i >= 0 and days[i][1] == 0:
+        i -= 1                               # today not counted until it has a contribution
+    end = days[i][0] if i >= 0 else None
+    while i >= 0 and days[i][1]:
+        current += 1
+        i -= 1
+    if current:
+        cur = (days[i + 1][0], end)
+    return current, cur, longest, best
+
+
+def title_bar(W, key, title, right):
+    """Amber title bar, the same as on the other boards."""
+    return (f'<rect width="{W}" height="28" fill="{AMBER}"/><rect width="92" height="28" fill="{BG}"/>'
+            f'<text x="46" y="19" fill="{AMBER}" font-size="12" font-weight="bold" text-anchor="middle">{escape(key)}</text>'
+            f'<text x="108" y="19" fill="{BG}" font-size="12" font-weight="bold">{escape(title)}</text>'
+            f'<text x="{W - 14}" y="19" fill="{BG}" font-size="12" font-weight="bold" text-anchor="end">{escape(right)}</text>')
+
+
+def render_streak(s):
+    """Contribution-streak card: three stat cells and a year heatmap."""
+    W = 860
+    days = s["days"]
+    total = sum(n for _, n in days)
+    current, cur, longest, best = streaks(days)
+    span = lambda r: (f'{r[0]:%b %d} – {r[1]:%b %d}' if r[0] else "no streak yet")
+    out = [title_bar(W, "STK <GO>", f'CONTRIBUTION STREAK · @{s["login"].upper()}', "LAST 12 MONTHS")]
+    cells = [("TOTAL CONTRIBUTIONS", f"{total:,}", f'{days[0][0]:%b %Y} – {days[-1][0]:%b %Y}' if days else "", SOFT),
+             ("CURRENT STREAK", f'{current} day{"s" if current != 1 else ""}', span(cur), AMBER),
+             ("LONGEST STREAK", f'{longest} day{"s" if longest != 1 else ""}', span(best), GREEN)]
+    cw = W / 3
+    for i, (label, value, sub, colour) in enumerate(cells):
+        x = i * cw
+        out.append(f'<rect x="{x:.1f}" y="28" width="{cw:.1f}" height="92" fill="{BAR_BG if i == 1 else BG}"/>')
+        if i:
+            out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="28" y2="120" stroke="{BORDER}"/>')
+        out.append(f'<text x="{x + 20:.1f}" y="52" fill="{MUTED}" font-size="11">{label}</text>')
+        out.append(f'<text x="{x + 20:.1f}" y="88" fill="{colour}" font-size="28" font-weight="bold">{escape(value)}</text>')
+        out.append(f'<text x="{x + 20:.1f}" y="108" fill="{SOFT}" font-size="11">{escape(sub)}</text>')
+    if current:
+        out.append(f'<circle cx="{cw * 2 - 24:.1f}" cy="47" r="5" fill="{AMBER}">'
+                   '<animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/></circle>')
+    out.append(f'<line x1="0" x2="{W}" y1="120.5" y2="120.5" stroke="{BORDER}"/>')
+
+    # Heatmap: one column per week, Sunday at the top
+    levels = ["#1a1400", "#5a4200", "#906300", "#c08400", "#ffb000"]
+    peak = max([n for _, n in days] + [1])
+    size, gap, y0 = 11, 3, 160
+    weeks, col = [], -1
+    for d, n in days:
+        if col < 0 or d.weekday() == 6:
+            weeks.append([])
+            col += 1
+        weeks[-1].append((d, n))
+    x0 = (W - len(weeks) * (size + gap) + gap) / 2 + 12
+    last_month = None
+    for wi, week in enumerate(weeks):
+        x = x0 + wi * (size + gap)
+        m = week[0][0].month
+        if m != last_month and week[0][0].day <= 7:
+            out.append(f'<text x="{x:.1f}" y="{y0 - 10}" fill="{MUTED}" font-size="10">{week[0][0]:%b}</text>')
+            last_month = m
+        for d, n in week:
+            row = (d.weekday() + 1) % 7
+            lvl = 0 if n == 0 else min(4, 1 + int(3 * n / peak))
+            out.append(f'<rect x="{x:.1f}" y="{y0 + row * (size + gap)}" width="{size}" height="{size}" rx="2" '
+                       f'fill="{levels[lvl]}"/>')
+    for row, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        out.append(f'<text x="{x0 - 8:.1f}" y="{y0 + row * (size + gap) + 10}" fill="{MUTED}" font-size="10" '
+                   f'text-anchor="end">{label}</text>')
+    ly = y0 + 7 * (size + gap) + 14
+    lx = W - 14 - 5 * (size + gap) - 34
+    out.append(f'<text x="{lx - 8}" y="{ly + 10}" fill="{MUTED}" font-size="10" text-anchor="end">LESS</text>')
+    for i, c in enumerate(levels):
+        out.append(f'<rect x="{lx + i * (size + gap)}" y="{ly}" width="{size}" height="{size}" rx="2" fill="{c}"/>')
+    out.append(f'<text x="{lx + 5 * (size + gap) + 4}" y="{ly + 10}" fill="{MUTED}" font-size="10">MORE</text>')
+    H = ly + 28
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+            f'font-family="{FONT}"><title>{escape(s["name"])} — contribution streak</title>'
+            f'<rect width="{W}" height="{H}" fill="{BG}"/>' + "".join(out)
+            + f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{BORDER}"/></svg>\n')
+
+
 def cut(text, n):
     """Shorten long text so it fits in its column."""
     return text if len(text) <= n else text[: n - 1] + "…"
@@ -131,7 +252,7 @@ def render(s):
     columns line up no matter which monospace font the viewer has."""
     W, LH, X = 860, 24, 22          # width, line height, left margin
     CH = 8.4                         # approx. width of one 14px monospace character
-    out, y = [], 64
+    out, y = [], 62
 
     def t(x, text, color=SOFT, extra=""):
         out.append(f'<text x="{x}" y="{y}" fill="{color}"{extra}>{escape(str(text))}</text>')
@@ -181,11 +302,9 @@ def render(s):
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
             f'font-family="{FONT}" font-size="14">'
             f'<title>{escape(s["name"])} — GitHub terminal</title>'
-            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="8" fill="{BG}" stroke="{BORDER}"/>'
-            f'<path d="M0.5 32 V8.5 a8 8 0 0 1 8 -8 H{W - 8.5} a8 8 0 0 1 8 8 V32 Z" fill="{BAR_BG}"/>'
-            f'<circle cx="20" cy="16" r="5.5" fill="#ff5f57"/><circle cx="38" cy="16" r="5.5" fill="#febc2e"/>'
-            f'<circle cx="56" cy="16" r="5.5" fill="#28c840"/>'
-            f'<text x="78" y="20" fill="{MUTED}" font-size="12">{escape(s["login"].lower())}@github: ~</text>')
+            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{BG}" stroke="{BORDER}"/>'
+            + title_bar(W, "TEL <GO>", f'LIVE TELEMETRY · {s["login"].lower()}@github: ~',
+                        dt.date.today().strftime("UPDATED %d %b %Y").upper()))
     return head + "".join(out) + "</svg>\n"
 
 
@@ -200,7 +319,10 @@ def main():
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(render(stats))
-    print(f"wrote {path}")
+    streak = os.path.join(os.path.dirname(path), "streak.svg")
+    with open(streak, "w", encoding="utf-8") as f:
+        f.write(render_streak(stats))
+    print(f"wrote {path} and {streak}")
 
 
 if __name__ == "__main__":
